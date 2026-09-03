@@ -1,0 +1,7 @@
+{
+  "name": "smart-tutor",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd \"smart-tutor frontend\" && npm install -g pnpm && pnpm install && pnpm build"
+  }
+}

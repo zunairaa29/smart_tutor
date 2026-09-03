@@ -1,15 +1,18 @@
 {
   "version": 2,
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index" }
-  ],
-  "functions": {
-    "api/index.py": {
-      "runtime": "python3.12",
-      "maxDuration": 30
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "smart-tutor frontend/dist/public" }
     }
-  },
-  "buildCommand": "cd \"smart-tutor frontend\" && npm install -g pnpm && pnpm install && pnpm build",
-  "outputDirectory": "smart-tutor frontend/dist/public",
-  "framework": null
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "api/index.py" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
 }
