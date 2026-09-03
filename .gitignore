@@ -17,9 +17,14 @@ venv/
 .venv/
 env/
 
-# Progress data
+# Progress and user data
 progress.json
+users.json
 
 # IDE
 .vscode/
 .idea/
+
+# Frontend build output (Vercel builds this itself)
+smart-tutor frontend/dist/
+smart-tutor frontend/node_modules/
