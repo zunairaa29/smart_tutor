@@ -26,5 +26,5 @@ users.json
 .idea/
 
 # Frontend build output (Vercel builds this itself)
-smart-tutor frontend/dist/
+# smart-tutor frontend/dist/
 smart-tutor frontend/node_modules/

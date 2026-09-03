@@ -4,15 +4,12 @@
     {
       "src": "api/index.py",
       "use": "@vercel/python"
-    },
-    {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "smart-tutor frontend/dist/public" }
     }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "api/index.py" },
-    { "src": "/(.*)", "dest": "/$1" }
+    { "src": "/assets/(.*)", "dest": "smart-tutor frontend/dist/public/assets/$1" },
+    { "src": "/(.*\\.(js|css|ico|png|svg|woff|woff2|ttf|map))", "dest": "smart-tutor frontend/dist/public/$1" },
+    { "src": "/(.*)", "dest": "smart-tutor frontend/dist/public/index.html" }
   ]
 }
