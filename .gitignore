@@ -25,6 +25,7 @@ users.json
 .vscode/
 .idea/
 
-# Frontend build output (Vercel builds this itself)
+# Frontend build output
 # smart-tutor frontend/dist/
 smart-tutor frontend/node_modules/
+# public/ is committed intentionally for Vercel static serving
